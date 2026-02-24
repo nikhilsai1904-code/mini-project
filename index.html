@@ -1,177 +1,584 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <title>AI Personalized Learning Recommendation System</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Optional particles.js decorative background -->
-    <script src="https://cdn.jsdelivr.net/npm/[email protected]/particles.min.js"></script> <!-- [web:59] -->
+  <meta charset="UTF-8" />
+  <title>AI Learning Recommendation Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Simple modern UI -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(15,23,42,0.95);
+      border-radius: 16px;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.4);
+      padding: 24px;
+      backdrop-filter: blur(16px);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, #38bdf8, #0f172a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+    h1 {
+      font-size: 1.2rem;
+      color: #f9fafb;
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #38bdf8;
+      color: #bae6fd;
+    }
+    .sub {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    /* Forms and layout */
+    .hidden {
+      display: none;
+    }
+    .card {
+      background: #020617;
+      border-radius: 14px;
+      padding: 18px 16px;
+      border: 1px solid #1f2937;
+      margin-top: 8px;
+    }
+    .form-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    label {
+      font-size: 0.85rem;
+      color: #d1d5db;
+      margin-bottom: 4px;
+      display: block;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #38bdf8;
+    }
+    .field-group {
+      flex: 1;
+      min-width: 150px;
+    }
 
-        :root {
-            --primary: #4f46e5;
-            --secondary: #22c55e;
-            --accent: #f97316;
-            --danger: #ef4444;
-            --bg-dark: #020617;
-            --text-light: #f9fafb;
-        }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #0b1120;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(37,99,235,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(37,99,235,0.6);
+    }
+    .btn-secondary {
+      background: #111827;
+      color: #e5e7eb;
+      border: 1px solid #374151;
+    }
 
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background: #020617;
-            color: #e5e7eb;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+    /* Quiz area */
+    #quizSection {
+      margin-top: 10px;
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #timer {
+      font-weight: 600;
+      color: #f97316;
+    }
+    #studentInfo {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+    #questionBox {
+      margin-top: 8px;
+    }
+    #questionText {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #e5e7eb;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .option-btn {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      background: #020617;
+      color: #e5e7eb;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    .option-btn:hover {
+      border-color: #38bdf8;
+      background: #020617;
+    }
+    .option-btn.selected {
+      border-color: #22c55e;
+      background: #022c22;
+    }
+    #progressText {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 8px;
+    }
 
-        #particles-js {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-        }
+    /* Result area */
+    #resultSection h2 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+      color: #e5e7eb;
+    }
+    .result-summary {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 10px;
+    }
+    .topic-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin: 3px;
+      background: #111827;
+      border: 1px solid #4b5563;
+    }
+    .topic-chip.weak {
+      border-color: #f97316;
+      color: #fed7aa;
+    }
+    .resources-list {
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+    .resources-list a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    .resources-list a:hover {
+      text-decoration: underline;
+    }
+    .resources-list li {
+      margin-bottom: 4px;
+    }
 
-        .app-shell {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 1rem;
+      }
+      .sub {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">AI</div>
+      <div>
+        <h1>Intelligent Learning Recommender</h1>
+        <div class="sub">Adaptive quiz (5 min) + topic‑wise resources for 10th, Inter & B.Tech</div>
+      </div>
+    </div>
+    <div class="badge">Mini Project – CSE (DS)</div>
+  </header>
 
-        /* NAVBAR */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.8rem 1.4rem;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.5);
-        }
+  <!-- Student details / stream selection -->
+  <section id="setupSection" class="card">
+    <form id="setupForm">
+      <div class="form-row">
+        <div class="field-group">
+          <label for="studentName">Student name</label>
+          <input id="studentName" type="text" placeholder="Enter your name" required />
+        </div>
+        <div class="field-group">
+          <label for="studyLevel">Study level</label>
+          <select id="studyLevel" required>
+            <option value="">Select</option>
+            <option value="10th">10th</option>
+            <option value="Inter">Intermediate</option>
+            <option value="BTech">B.Tech</option>
+          </select>
+        </div>
+      </div>
 
-        .brand {
-            font-size: 0.95rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--text-light);
-        }
+      <div class="form-row" id="branchRow" class="hidden" style="display:none;">
+        <div class="field-group">
+          <label for="branch">Branch / Group</label>
+          <select id="branch">
+            <option value="">Select branch/group</option>
+            <!-- options will be filled by JS based on level -->
+          </select>
+        </div>
+      </div>
 
-        .nav-links {
-            display: flex;
-            gap: 0.5rem;
-        }
+      <div class="form-row">
+        <button type="submit" class="btn-primary">
+          Start 5‑minute test
+          <span>⏱</span>
+        </button>
+      </div>
+    </form>
+  </section>
 
-        .nav-btn {
-            border: none;
-            background: transparent;
-            color: #c7d2fe;
-            padding: 0.3rem 0.9rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s, transform 0.15s;
-        }
+  <!-- Quiz section -->
+  <section id="quizSection" class="card hidden">
+    <div class="quiz-header">
+      <div id="studentInfo"></div>
+      <div id="timer">Time left: 05:00</div>
+    </div>
+    <div id="questionBox">
+      <div id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div id="progressText"></div>
+    </div>
+    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button id="nextBtn" class="btn-primary" type="button">Next question ➜</button>
+      <button id="finishBtn" class="btn-secondary" type="button">Finish test</button>
+    </div>
+  </section>
 
-        .nav-btn:hover {
-            background: rgba(148, 163, 184, 0.25);
-            transform: translateY(-1px);
-        }
+  <!-- Result & recommendations -->
+  <section id="resultSection" class="card hidden">
+    <h2>Personalized analysis & resources</h2>
+    <p class="result-summary" id="resultSummary"></p>
+    <div id="topicOverview"></div>
+    <div class="resources-list" id="resourcesContainer"></div>
+    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button id="restartBtn" class="btn-secondary" type="button">Take test again</button>
+    </div>
+  </section>
+</div>
 
-        .nav-btn.active {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-        }
+<script>
+  // -----------------------------
+  // Data: branch options
+  // -----------------------------
+  const branchOptions = {
+    Inter: [
+      "MPC",
+      "BIPC",
+      "CEC",
+      "MEC"
+    ],
+    BTech: [
+      "CSE",
+      "CSE (DS)",
+      "ECE",
+      "EEE",
+      "Civil",
+      "Mechanical",
+      "IT"
+    ]
+  };
 
-        main {
-            flex: 1;
-            padding: 1.5rem 1rem 2.5rem;
-        }
+  // -----------------------------
+  // Data: questions by level
+  // Each question has: text, options, answer, topic
+  // -----------------------------
+  const questionBank = {
+    "10th": [
+      {
+        text: "In algebra, what is the solution of the equation 2x + 6 = 10?",
+        options: ["x = 1", "x = 2", "x = 3", "x = 4"],
+        answer: "x = 2",
+        topic: "Basic Algebra"
+      },
+      {
+        text: "The process by which green plants make their food using sunlight is called:",
+        options: ["Respiration", "Transpiration", "Photosynthesis", "Digestion"],
+        answer: "Photosynthesis",
+        topic: "Life Processes"
+      },
+      {
+        text: "Which of the following is a physical change?",
+        options: [
+          "Rusting of iron",
+          "Burning of paper",
+          "Melting of ice",
+          "Baking a cake"
+        ],
+        answer: "Melting of ice",
+        topic: "Physical & Chemical Changes"
+      },
+      {
+        text: "The value of 3² + 4² is:",
+        options: ["5", "12", "25", "7"],
+        answer: "25",
+        topic: "Number Systems"
+      },
+      {
+        text: "Which planet is known as the Red Planet?",
+        options: ["Earth", "Venus", "Mars", "Jupiter"],
+        answer: "Mars",
+        topic: "Solar System"
+      }
+    ],
+    "Inter": [
+      {
+        text: "The derivative of sin(x) with respect to x is:",
+        options: ["cos(x)", "-cos(x)", "-sin(x)", "sec²(x)"],
+        answer: "cos(x)",
+        topic: "Differential Calculus"
+      },
+      {
+        text: "In kinematics, the area under a velocity–time graph represents:",
+        options: ["Displacement", "Velocity", "Acceleration", "Jerk"],
+        answer: "Displacement",
+        topic: "Kinematics"
+      },
+      {
+        text: "Which of the following is a strong electrolyte?",
+        options: ["NaCl (aq)", "CH₃COOH (aq)", "NH₄OH (aq)", "H₂O (l)"],
+        answer: "NaCl (aq)",
+        topic: "Physical Chemistry"
+      },
+      {
+        text: "The binomial expansion of (1 + x)ⁿ is valid when:",
+        options: ["|x| > 1", "x = 0", "|x| < 1", "|n| < 1"],
+        answer: "|x| < 1",
+        topic: "Binomial Theorem"
+      },
+      {
+        text: "In vectors, the magnitude of a × b equals:",
+        options: [
+          "|a||b|cosθ",
+          "|a||b|sinθ",
+          "|a|/|b|",
+          "|b|/|a|"
+        ],
+        answer: "|a||b|sinθ",
+        topic: "Vector Algebra"
+      }
+    ],
+    "BTech": [
+      {
+        text: "Time complexity of binary search on a sorted array of size n is:",
+        options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+        answer: "O(log n)",
+        topic: "Data Structures & Algorithms"
+      },
+      {
+        text: "Which normal form eliminates partial dependency on a candidate key?",
+        options: ["1NF", "2NF", "3NF", "BCNF"],
+        answer: "2NF",
+        topic: "DBMS"
+      },
+      {
+        text: "In supervised learning, the main goal is to:",
+        options: [
+          "Find hidden structure in unlabeled data",
+          "Map inputs to outputs using labeled data",
+          "Generate new data samples",
+          "Cluster similar items without labels"
+        ],
+        answer: "Map inputs to outputs using labeled data",
+        topic: "Machine Learning Basics"
+      },
+      {
+        text: "Which of the following is NOT a property of a good hash function?",
+        options: [
+          "Uniform distribution",
+          "Deterministic output",
+          "High collision rate",
+          "Fast computation"
+        ],
+        answer: "High collision rate",
+        topic: "Hashing"
+      },
+      {
+        text: "In computer networks, which layer is responsible for end‑to‑end communication and reliability?",
+        options: ["Physical layer", "Data link layer", "Network layer", "Transport layer"],
+        answer: "Transport layer",
+        topic: "Computer Networks"
+      }
+    ]
+  };
 
-        section {
-            max-width: 1080px;
-            margin: 0 auto;
-            display: none;
-            opacity: 0;
-            transform: translateY(16px);
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
+  // -----------------------------
+  // Data: resource links per topic & level
+  // -----------------------------
+  const resources = {
+    "10th": {
+      "Basic Algebra": [
+        { name: "Algebra basics – Khan Academy", url: "https://www.khanacademy.org/math/algebra" },
+        { name: "NCERT 10th Maths – Algebra", url: "https://ncert.nic.in/textbook.php" }
+      ],
+      "Life Processes": [
+        { name: "Life processes – BYJU'S article", url: "https://byjus.com/biology/life-processes/" }
+      ],
+      "Physical & Chemical Changes": [
+        { name: "Physical and chemical changes – tutorial", url: "https://www.toppr.com/guides/chemistry/physical-and-chemical-changes" }
+      ],
+      "Number Systems": [
+        { name: "Number system basics – Khan Academy", url: "https://www.khanacademy.org/math/arithmetic" }
+      ],
+      "Solar System": [
+        { name: "Solar system overview – NASA", url: "https://solarsystem.nasa.gov/solar-system/our-solar-system/overview/" }
+      ]
+    },
+    "Inter": {
+      "Differential Calculus": [
+        { name: "Derivatives – Khan Academy", url: "https://www.khanacademy.org/math/calculus-1" }
+      ],
+      "Kinematics": [
+        { name: "Kinematics – Physics Classroom", url: "https://www.physicsclassroom.com/class/1DKin" }
+      ],
+      "Physical Chemistry": [
+        { name: "Electrolytes and nonelectrolytes", url: "https://chem.libretexts.org" }
+      ],
+      "Binomial Theorem": [
+        { name: "Binomial theorem – Brilliant", url: "https://brilliant.org/wiki/binomial-theorem/" }
+      ],
+      "Vector Algebra": [
+        { name: "Vector algebra basics", url: "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces" }
+      ]
+    },
+    "BTech": {
+      "Data Structures & Algorithms": [
+        { name: "DSA course – GeeksforGeeks", url: "https://www.geeksforgeeks.org/data-structures/" }
+      ],
+      "DBMS": [
+        { name: "DBMS notes – Tutorialspoint", url: "https://www.tutorialspoint.com/dbms/index.htm" }
+      ],
+      "Machine Learning Basics": [
+        { name: "ML crash course – Google", url: "https://developers.google.com/machine-learning/crash-course" }
+      ],
+      "Hashing": [
+        { name: "Hashing – GeeksforGeeks article", url: "https://www.geeksforgeeks.org/hashing-data-structure/" }
+      ],
+      "Computer Networks": [
+        { name: "Computer networks – NPTEL", url: "https://nptel.ac.in/courses/106/105/106105183/" }
+      ]
+    }
+  };
 
-        section.active {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
+  // -----------------------------
+  // State
+  // -----------------------------
+  let currentLevel = null;
+  let currentBranch = null;
+  let currentName = null;
+  let questions = [];
+  let currentIndex = 0;
+  let selectedAnswers = [];
+  let timerId = null;
+  const testDurationSeconds = 5 * 60; // 5 minutes
+  let timeRemaining = testDurationSeconds;
 
-        /* HOME SECTION */
-        .home-shell {
-            border-radius: 24px;
-            padding: 1.8rem 1.5rem;
-            position: relative;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at top left, rgba(59, 130, 246, 0.55), transparent 60%),
-                radial-gradient(circle at bottom right, rgba(147, 51, 234, 0.55), transparent 60%);
-        }
+  // -----------------------------
+  // DOM Elements
+  // -----------------------------
+  const studyLevelSelect = document.getElementById("studyLevel");
+  const branchRow = document.getElementById("branchRow");
+  const branchSelect = document.getElementById("branch");
+  const setupForm = document.getElementById("setupForm");
 
-        .home-shell::before {
-            content: "";
-            position: absolute;
-            inset: -40%;
-            background-image: url("https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1600&q=80"); /* education image [web:46] */
-            background-size: cover;
-            background-position: center;
-            opacity: 0.15;
-            filter: blur(2px);
-        }
+  const quizSection = document.getElementById("quizSection");
+  const questionText = document.getElementById("questionText");
+  const optionsContainer = document.getElementById("optionsContainer");
+  const progressText = document.getElementById("progressText");
+  const studentInfo = document.getElementById("studentInfo");
+  const timerDisplay = document.getElementById("timer");
 
-        .home-content {
-            position: relative;
-            color: var(--text-light);
-        }
+  const resultSection = document.getElementById("resultSection");
+  const resultSummary = document.getElementById("resultSummary");
+  const topicOverview = document.getElementById("topicOverview");
+  const resourcesContainer = document.getElementById("resourcesContainer");
 
-        .pill {
-            display: inline-block;
-            padding: 0.25rem 0.7rem;
-            border-radius: 999px;
-            border: 1px solid rgba(191, 219, 254, 0.7);
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-            background: rgba(15, 23, 42, 0.7);
-        }
+  const nextBtn = document.getElementById("nextBtn");
+  const finishBtn = document.getElementById("finishBtn");
+  const restartBtn = document.getElementById("restartBtn");
 
-        .home-title {
-            font-size: 1.6rem;
-            margin-bottom: 0.5rem;
-        }
+  // -----------------------------
+  // Helper: format time
+  // -----------------------------
+  function formatTime(seconds) {
+    const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const s = String(seconds % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
 
-        .home-abstract {
-            font-size: 0.9rem;
-            line-height: 1.5;
-            background: rgba(15, 23, 42, 0.85);
-            border-radius: 16px;
-            padding: 0.9rem 1rem;
-            border: 1px solid rgba(148, 163, 184, 0.5);
-        }
-
-        .home-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.1fr);
-            gap: 1.1rem;
-            margin-top: 1.1rem;
-        }
-
-        .card {
-            background: rgba(15, 23, 42, 0.9);
-            border-radius: 18px;
-            padding:
+  // -----------------------------
+  // Handle level change: show branch for Inter & BTech
+  // -----------------------------
+  studyLevelSelect.addEventListener("change", () =>

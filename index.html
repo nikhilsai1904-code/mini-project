@@ -581,4 +581,204 @@
   // -----------------------------
   // Handle level change: show branch for Inter & BTech
   // -----------------------------
-  studyLevelSelect.addEventListener("change", () =>
+  studyLevelSelect.addEventListener("change", () => {
+    const level = studyLevelSelect.value;
+    if (level === "Inter" || level === "BTech") {
+      branchRow.style.display = "flex";
+      branchSelect.innerHTML = '<option value="">Select branch/group</option>';
+      branchOptions[level].forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b;
+        opt.textContent = b;
+        branchSelect.appendChild(opt);
+      });
+    } else {
+      branchRow.style.display = "none";
+      branchSelect.innerHTML = '<option value="">Select branch/group</option>';
+    }
+  });
+
+  // -----------------------------
+  // Initialize quiz from setup form
+  // -----------------------------
+  setupForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("studentName").value.trim();
+    const level = studyLevelSelect.value;
+    const branchVal = branchSelect.value;
+
+    if (!name || !level) {
+      alert("Please enter your name and select level.");
+      return;
+    }
+    if ((level === "Inter" || level === "BTech") && !branchVal) {
+      alert("Please select your branch / group.");
+      return;
+    }
+
+    currentName = name;
+    currentLevel = level;
+    currentBranch = branchVal || "NA";
+    questions = [...questionBank[level]]; // shallow copy
+    currentIndex = 0;
+    selectedAnswers = new Array(questions.length).fill(null);
+    timeRemaining = testDurationSeconds;
+
+    document.getElementById("setupSection").classList.add("hidden");
+    quizSection.classList.remove("hidden");
+    resultSection.classList.add("hidden");
+
+    studentInfo.textContent = `${currentName} • ${currentLevel}` +
+      (currentLevel === "Inter" || currentLevel === "BTech" ? ` – ${currentBranch}` : "");
+
+    renderQuestion();
+    startTimer();
+  });
+
+  // -----------------------------
+  // Render current question
+  // -----------------------------
+  function renderQuestion() {
+    const q = questions[currentIndex];
+    questionText.textContent = `Q${currentIndex + 1}. ${q.text}`;
+    optionsContainer.innerHTML = "";
+
+    q.options.forEach(option => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.textContent = option;
+      if (selectedAnswers[currentIndex] === option) {
+        btn.classList.add("selected");
+      }
+      btn.addEventListener("click", () => {
+        selectedAnswers[currentIndex] = option;
+        document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+      });
+      optionsContainer.appendChild(btn);
+    });
+
+    progressText.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+    nextBtn.disabled = currentIndex === questions.length - 1;
+  }
+
+  // -----------------------------
+  // Timer logic
+  // -----------------------------
+  function startTimer() {
+    timerDisplay.textContent = `Time left: ${formatTime(timeRemaining)}`;
+    timerId = setInterval(() => {
+      timeRemaining--;
+      timerDisplay.textContent = `Time left: ${formatTime(timeRemaining)}`;
+      if (timeRemaining <= 0) {
+        clearInterval(timerId);
+        alert("Time is over. Your test will be submitted.");
+        finishTest();
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  // -----------------------------
+  // Navigation buttons
+  // -----------------------------
+  nextBtn.addEventListener("click", () => {
+    if (currentIndex < questions.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    }
+  });
+
+  finishBtn.addEventListener("click", () => {
+    if (confirm("Are you sure you want to submit the test?")) {
+      finishTest();
+    }
+  });
+
+  restartBtn.addEventListener("click", () => {
+    // reset and go back to setup
+    stopTimer();
+    document.getElementById("setupSection").classList.remove("hidden");
+    quizSection.classList.add("hidden");
+    resultSection.classList.add("hidden");
+  });
+
+  // -----------------------------
+  // Finish test: compute topic mastery and show resources
+  // -----------------------------
+  function finishTest() {
+    stopTimer();
+    quizSection.classList.add("hidden");
+    resultSection.classList.remove("hidden");
+
+    let correctCount = 0;
+    const topicStats = {}; // { topic: { correct, total } }
+
+    questions.forEach((q, idx) => {
+      const topic = q.topic;
+      if (!topicStats[topic]) {
+        topicStats[topic] = { correct: 0, total: 0 };
+      }
+      topicStats[topic].total += 1;
+      if (selectedAnswers[idx] === q.answer) {
+        correctCount += 1;
+        topicStats[topic].correct += 1;
+      }
+    });
+
+    const percent = Math.round((correctCount / questions.length) * 100);
+    resultSummary.textContent =
+      `${currentName}, your overall score is ${correctCount}/${questions.length} (${percent}%).` +
+      " Topics with low mastery are highlighted, and resources are provided below.";
+
+    // Topic overview chips
+    topicOverview.innerHTML = "";
+    const topics = Object.keys(topicStats);
+    topics.forEach(topic => {
+      const { correct, total } = topicStats[topic];
+      const mastery = Math.round((correct / total) * 100);
+      const chip = document.createElement("span");
+      chip.className = "topic-chip" + (mastery < 70 ? " weak" : "");
+      chip.textContent = `${topic}: ${mastery}%`;
+      topicOverview.appendChild(chip);
+    });
+
+    // Weak topics (mastery < 70%)
+    const weakTopics = topics.filter(topic => {
+      const { correct, total } = topicStats[topic];
+      return (correct / total) * 100 < 70;
+    });
+
+    resourcesContainer.innerHTML = "";
+    if (weakTopics.length === 0) {
+      resourcesContainer.innerHTML =
+        "<p>You are strong in all sampled topics. You can move to advanced material for your branch.</p>";
+    } else {
+      const ul = document.createElement("ul");
+      weakTopics.forEach(topic => {
+        const li = document.createElement("li");
+        li.innerHTML = `<b>${topic}</b>: `;
+        const levelResources = resources[currentLevel][topic] || [];
+        if (levelResources.length === 0) {
+          li.innerHTML += "Explore standard textbooks and online notes for this topic.";
+        } else {
+          const links = levelResources
+            .map(r => `<a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name}</a>`)
+            .join(" | ");
+          li.innerHTML += links;
+        }
+        ul.appendChild(li);
+      });
+      resourcesContainer.appendChild(ul);
+    }
+  }
+</script>
+</body>
+</html>

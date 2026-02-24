@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>AI Learning Recommendation Test</title>
+  <title>AI Intelligent Learning Recommender – Mini Project (CSE – DS)</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Simple modern UI -->
+  <!-- Basic modern UI for GitHub Pages compatible static site -->
   <style>
     * {
       box-sizing: border-box;
@@ -14,49 +14,75 @@
     }
     body {
       min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
+      background: radial-gradient(circle at top, #1e293b, #020617);
       color: #e5e7eb;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px;
     }
-    .container {
+    .page {
       width: 100%;
-      max-width: 900px;
-      background: rgba(15,23,42,0.95);
+      max-width: 1100px;
+      background: rgba(15,23,42,0.96);
       border-radius: 16px;
-      box-shadow: 0 25px 40px rgba(0,0,0,0.4);
-      padding: 24px;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.55);
+      padding: 22px;
       backdrop-filter: blur(16px);
     }
+
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      gap: 10px;
+      gap: 16px;
       flex-wrap: wrap;
+      margin-bottom: 16px;
     }
-    .logo {
+    .hero-left {
       display: flex;
+      gap: 14px;
       align-items: center;
-      gap: 10px;
+      flex: 1;
+      min-width: 230px;
     }
     .logo-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: radial-gradient(circle at top, #38bdf8, #0f172a);
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: conic-gradient(from 180deg at 50% 50%, #22c55e, #38bdf8, #6366f1, #22c55e);
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
+      color: #020617;
       font-weight: 700;
-      color: #e5e7eb;
+      font-size: 1.1rem;
     }
-    h1 {
-      font-size: 1.2rem;
+    .hero-text h1 {
+      font-size: 1.25rem;
       color: #f9fafb;
+      margin-bottom: 4px;
+    }
+    .hero-text p {
+      font-size: 0.86rem;
+      color: #9ca3af;
+    }
+    .hero-right {
+      flex: 0 0 160px;
+      text-align: right;
+    }
+    .hero-img {
+      width: 160px;
+      height: 100px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #1f2937;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .badge {
       font-size: 0.75rem;
@@ -64,32 +90,51 @@
       border-radius: 999px;
       border: 1px solid #38bdf8;
       color: #bae6fd;
-    }
-    .sub {
-      font-size: 0.85rem;
-      color: #9ca3af;
-      margin-bottom: 18px;
+      display: inline-block;
+      margin-top: 4px;
     }
 
-    /* Forms and layout */
-    .hidden {
-      display: none;
+    .info-strip {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 10px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 16px;
     }
     .card {
       background: #020617;
       border-radius: 14px;
-      padding: 18px 16px;
+      padding: 16px;
       border: 1px solid #1f2937;
-      margin-top: 8px;
     }
-    .form-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .card-sub {
+      font-size: 0.8rem;
+      color: #9ca3af;
       margin-bottom: 12px;
     }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .field-group {
+      flex: 1;
+      min-width: 150px;
+    }
     label {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: #d1d5db;
       margin-bottom: 4px;
       display: block;
@@ -107,32 +152,28 @@
     input:focus, select:focus {
       border-color: #38bdf8;
     }
-    .field-group {
-      flex: 1;
-      min-width: 150px;
-    }
 
     button {
       border: none;
       border-radius: 999px;
-      padding: 9px 18px;
+      padding: 8px 18px;
       font-size: 0.9rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
     }
     .btn-primary {
       background: linear-gradient(135deg, #38bdf8, #2563eb);
       color: #0b1120;
       font-weight: 600;
-      box-shadow: 0 10px 20px rgba(37,99,235,0.4);
+      box-shadow: 0 10px 20px rgba(37,99,235,0.5);
     }
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 14px 26px rgba(37,99,235,0.6);
+      box-shadow: 0 14px 26px rgba(37,99,235,0.65);
     }
     .btn-secondary {
       background: #111827;
@@ -140,31 +181,38 @@
       border: 1px solid #374151;
     }
 
-    /* Quiz area */
-    #quizSection {
-      margin-top: 10px;
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid #334155;
+      color: #9ca3af;
+      margin-right: 4px;
+      margin-bottom: 4px;
     }
+
+    /* Quiz area */
     .quiz-header {
       display: flex;
       justify-content: space-between;
+      gap: 10px;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-    #timer {
-      font-weight: 600;
-      color: #f97316;
     }
     #studentInfo {
       font-size: 0.8rem;
       color: #9ca3af;
     }
-    #questionBox {
-      margin-top: 8px;
+    #timer {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f97316;
     }
     #questionText {
-      font-size: 1rem;
+      font-size: 0.95rem;
       margin-bottom: 10px;
       color: #e5e7eb;
     }
@@ -175,17 +223,16 @@
     }
     .option-btn {
       width: 100%;
-      padding: 9px 10px;
-      border-radius: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
       border: 1px solid #374151;
       background: #020617;
       color: #e5e7eb;
       text-align: left;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     .option-btn:hover {
       border-color: #38bdf8;
-      background: #020617;
     }
     .option-btn.selected {
       border-color: #22c55e;
@@ -194,27 +241,27 @@
     #progressText {
       font-size: 0.8rem;
       color: #9ca3af;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
-    /* Result area */
+    /* Result */
     #resultSection h2 {
-      font-size: 1.1rem;
+      font-size: 1rem;
       margin-bottom: 4px;
       color: #e5e7eb;
     }
     .result-summary {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: #9ca3af;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .topic-chip {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       font-size: 0.75rem;
-      margin: 3px;
-      background: #111827;
+      margin: 2px;
+      background: #020617;
       border: 1px solid #4b5563;
     }
     .topic-chip.weak {
@@ -222,8 +269,11 @@
       color: #fed7aa;
     }
     .resources-list {
-      margin-top: 8px;
-      font-size: 0.85rem;
+      margin-top: 6px;
+      font-size: 0.84rem;
+    }
+    .resources-list li {
+      margin-bottom: 4px;
     }
     .resources-list a {
       color: #38bdf8;
@@ -232,360 +282,468 @@
     .resources-list a:hover {
       text-decoration: underline;
     }
-    .resources-list li {
-      margin-bottom: 4px;
+
+    .preview-image {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #1f2937;
+      margin-top: 8px;
+    }
+    .preview-image img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+    }
+    .caption {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 4px;
     }
 
-    @media (max-width: 600px) {
-      .container {
-        padding: 16px;
+    .hidden { display: none; }
+
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
       }
-      h1 {
-        font-size: 1rem;
+      header {
+        flex-direction: column;
+        align-items: flex-start;
       }
-      .sub {
-        font-size: 0.8rem;
+      .hero-right {
+        align-self: stretch;
+        text-align: left;
+      }
+      .hero-img {
+        width: 100%;
+        height: 120px;
       }
     }
   </style>
 </head>
 <body>
-<div class="container">
+<div class="page">
   <header>
-    <div class="logo">
+    <div class="hero-left">
       <div class="logo-icon">AI</div>
-      <div>
-        <h1>Intelligent Learning Recommender</h1>
-        <div class="sub">Adaptive quiz (5 min) + topic‑wise resources for 10th, Inter & B.Tech</div>
+      <div class="hero-text">
+        <h1>Intelligent Learning Recommendation System</h1>
+        <p>Hybrid AI engine with adaptive quiz, topic mastery and resource recommendations for 10th, Inter & B.Tech students.</p>
+        <span class="badge">Mini Project • CSE – Data Science</span>
       </div>
     </div>
-    <div class="badge">Mini Project – CSE (DS)</div>
+    <div class="hero-right">
+      <div class="hero-img">
+        <!-- You can replace this URL with any royalty‑free classroom / AI image -->
+        <img src="https://images.pexels.com/photos/4144096/pexels-photo-4144096.jpeg?auto=compress&cs=tinysrgb&w=800" alt="AI tutor illustration" />
+      </div>
+    </div>
   </header>
 
-  <!-- Student details / stream selection -->
-  <section id="setupSection" class="card">
-    <form id="setupForm">
-      <div class="form-row">
-        <div class="field-group">
-          <label for="studentName">Student name</label>
-          <input id="studentName" type="text" placeholder="Enter your name" required />
+  <div class="info-strip">
+    This prototype simulates an AI‑driven tutor: you take a 15‑minute quiz (20 questions), then the engine detects weak topics and recommends focused learning resources.
+  </div>
+
+  <div class="layout">
+    <!-- Left: Setup + quiz -->
+    <section class="card" id="setupCard">
+      <div class="card-title">Step 1 – Student profile</div>
+      <div class="card-sub">Enter your basic details so the system can personalize questions and recommendations.</div>
+
+      <form id="setupForm">
+        <div class="form-row">
+          <div class="field-group">
+            <label for="studentName">Name</label>
+            <input id="studentName" type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="field-group">
+            <label for="studyLevel">Study level</label>
+            <select id="studyLevel" required>
+              <option value="">Select</option>
+              <option value="10th">10th</option>
+              <option value="Inter">Intermediate</option>
+              <option value="BTech">B.Tech</option>
+            </select>
+          </div>
         </div>
-        <div class="field-group">
-          <label for="studyLevel">Study level</label>
-          <select id="studyLevel" required>
-            <option value="">Select</option>
-            <option value="10th">10th</option>
-            <option value="Inter">Intermediate</option>
-            <option value="BTech">B.Tech</option>
-          </select>
+
+        <div class="form-row" id="branchRow" style="display:none;">
+          <div class="field-group">
+            <label for="branch">Branch / Group</label>
+            <select id="branch">
+              <option value="">Select branch / group</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <button type="submit" class="btn-primary">
+            Start 15‑minute adaptive test
+            <span>⏱</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Quiz area -->
+      <section id="quizSection" class="hidden" style="margin-top:10px;">
+        <div class="quiz-header">
+          <div id="studentInfo"></div>
+          <div id="timer">Time left: 15:00</div>
+        </div>
+        <p class="card-sub" style="margin-bottom:6px;">
+          The test has 20 MCQs. Choose the best answer for each question. You can navigate using the Next button and submit anytime.
+        </p>
+        <div id="questionText"></div>
+        <div class="options" id="optionsContainer"></div>
+        <div id="progressText"></div>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="nextBtn" class="btn-primary">Next question ➜</button>
+          <button type="button" id="finishBtn" class="btn-secondary">Submit test</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Right: Results + preview images -->
+    <section class="card" id="sideCard">
+      <div id="resultSection" class="hidden">
+        <h2>Step 3 – Topic mastery & resources</h2>
+        <p class="result-summary" id="resultSummary"></p>
+        <div id="topicOverview"></div>
+        <ul class="resources-list" id="resourcesContainer"></ul>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button type="button" id="restartBtn" class="btn-secondary">Take test again</button>
         </div>
       </div>
 
-      <div class="form-row" id="branchRow" class="hidden" style="display:none;">
-        <div class="field-group">
-          <label for="branch">Branch / Group</label>
-          <select id="branch">
-            <option value="">Select branch/group</option>
-            <!-- options will be filled by JS based on level -->
-          </select>
+      <div id="beforeResult">
+        <div class="card-title">Step 2 – How it works</div>
+        <div class="card-sub">
+          The adaptive engine tracks your responses and maps them to domain topics like Algebra, Physics, Programming, DBMS, Machine Learning, etc. Weak topics are highlighted with targeted resources.
         </div>
+        <div>
+          <span class="pill">Personalized quiz (20 questions)</span>
+          <span class="pill">Global timer: 15 minutes</span>
+          <span class="pill">Topic mastery score</span>
+          <span class="pill">Resource recommendations</span>
+        </div>
+
+        <div class="preview-image">
+          <!-- Second illustration; replace with your own if needed -->
+          <img src="https://images.pexels.com/photos/5905929/pexels-photo-5905929.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Students learning online" />
+        </div>
+        <p class="caption">Illustration: Students interacting with an AI tutor that adapts difficulty using quiz scores and learning patterns.</p>
       </div>
-
-      <div class="form-row">
-        <button type="submit" class="btn-primary">
-          Start 5‑minute test
-          <span>⏱</span>
-        </button>
-      </div>
-    </form>
-  </section>
-
-  <!-- Quiz section -->
-  <section id="quizSection" class="card hidden">
-    <div class="quiz-header">
-      <div id="studentInfo"></div>
-      <div id="timer">Time left: 05:00</div>
-    </div>
-    <div id="questionBox">
-      <div id="questionText"></div>
-      <div class="options" id="optionsContainer"></div>
-      <div id="progressText"></div>
-    </div>
-    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-      <button id="nextBtn" class="btn-primary" type="button">Next question ➜</button>
-      <button id="finishBtn" class="btn-secondary" type="button">Finish test</button>
-    </div>
-  </section>
-
-  <!-- Result & recommendations -->
-  <section id="resultSection" class="card hidden">
-    <h2>Personalized analysis & resources</h2>
-    <p class="result-summary" id="resultSummary"></p>
-    <div id="topicOverview"></div>
-    <div class="resources-list" id="resourcesContainer"></div>
-    <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-      <button id="restartBtn" class="btn-secondary" type="button">Take test again</button>
-    </div>
-  </section>
+    </section>
+  </div>
 </div>
 
 <script>
   // -----------------------------
-  // Data: branch options
+  // Branch options for Inter & BTech
   // -----------------------------
   const branchOptions = {
-    Inter: [
-      "MPC",
-      "BIPC",
-      "CEC",
-      "MEC"
-    ],
-    BTech: [
-      "CSE",
-      "CSE (DS)",
-      "ECE",
-      "EEE",
-      "Civil",
-      "Mechanical",
-      "IT"
-    ]
+    Inter: ["MPC", "BIPC", "CEC", "MEC"],
+    BTech: ["CSE", "CSE (DS)", "IT", "ECE", "EEE", "Civil", "Mechanical"]
   };
 
   // -----------------------------
-  // Data: questions by level
-  // Each question has: text, options, answer, topic
+  // Question banks per stream/branch
+  // Each question: { text, options[], answer, topic }
+  // Mix of maths / science / CS syllabus‑like topics. [web:15][web:17]
   // -----------------------------
-  const questionBank = {
-    "10th": [
-      {
-        text: "In algebra, what is the solution of the equation 2x + 6 = 10?",
-        options: ["x = 1", "x = 2", "x = 3", "x = 4"],
-        answer: "x = 2",
-        topic: "Basic Algebra"
-      },
-      {
-        text: "The process by which green plants make their food using sunlight is called:",
-        options: ["Respiration", "Transpiration", "Photosynthesis", "Digestion"],
-        answer: "Photosynthesis",
-        topic: "Life Processes"
-      },
-      {
-        text: "Which of the following is a physical change?",
-        options: [
-          "Rusting of iron",
-          "Burning of paper",
-          "Melting of ice",
-          "Baking a cake"
-        ],
-        answer: "Melting of ice",
-        topic: "Physical & Chemical Changes"
-      },
-      {
-        text: "The value of 3² + 4² is:",
-        options: ["5", "12", "25", "7"],
-        answer: "25",
-        topic: "Number Systems"
-      },
-      {
-        text: "Which planet is known as the Red Planet?",
-        options: ["Earth", "Venus", "Mars", "Jupiter"],
-        answer: "Mars",
-        topic: "Solar System"
-      }
-    ],
-    "Inter": [
-      {
-        text: "The derivative of sin(x) with respect to x is:",
-        options: ["cos(x)", "-cos(x)", "-sin(x)", "sec²(x)"],
-        answer: "cos(x)",
-        topic: "Differential Calculus"
-      },
-      {
-        text: "In kinematics, the area under a velocity–time graph represents:",
-        options: ["Displacement", "Velocity", "Acceleration", "Jerk"],
-        answer: "Displacement",
-        topic: "Kinematics"
-      },
-      {
-        text: "Which of the following is a strong electrolyte?",
-        options: ["NaCl (aq)", "CH₃COOH (aq)", "NH₄OH (aq)", "H₂O (l)"],
-        answer: "NaCl (aq)",
-        topic: "Physical Chemistry"
-      },
-      {
-        text: "The binomial expansion of (1 + x)ⁿ is valid when:",
-        options: ["|x| > 1", "x = 0", "|x| < 1", "|n| < 1"],
-        answer: "|x| < 1",
-        topic: "Binomial Theorem"
-      },
-      {
-        text: "In vectors, the magnitude of a × b equals:",
-        options: [
-          "|a||b|cosθ",
-          "|a||b|sinθ",
-          "|a|/|b|",
-          "|b|/|a|"
-        ],
-        answer: "|a||b|sinθ",
-        topic: "Vector Algebra"
-      }
-    ],
-    "BTech": [
-      {
-        text: "Time complexity of binary search on a sorted array of size n is:",
-        options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
-        answer: "O(log n)",
-        topic: "Data Structures & Algorithms"
-      },
-      {
-        text: "Which normal form eliminates partial dependency on a candidate key?",
-        options: ["1NF", "2NF", "3NF", "BCNF"],
-        answer: "2NF",
-        topic: "DBMS"
-      },
-      {
-        text: "In supervised learning, the main goal is to:",
-        options: [
-          "Find hidden structure in unlabeled data",
-          "Map inputs to outputs using labeled data",
-          "Generate new data samples",
-          "Cluster similar items without labels"
-        ],
-        answer: "Map inputs to outputs using labeled data",
-        topic: "Machine Learning Basics"
-      },
-      {
-        text: "Which of the following is NOT a property of a good hash function?",
-        options: [
-          "Uniform distribution",
-          "Deterministic output",
-          "High collision rate",
-          "Fast computation"
-        ],
-        answer: "High collision rate",
-        topic: "Hashing"
-      },
-      {
-        text: "In computer networks, which layer is responsible for end‑to‑end communication and reliability?",
-        options: ["Physical layer", "Data link layer", "Network layer", "Transport layer"],
-        answer: "Transport layer",
-        topic: "Computer Networks"
-      }
-    ]
-  };
+  const q10th = [
+    { text: "In algebra, the solution of 3x - 9 = 0 is:", options: ["x = -3","x = 0","x = 3","x = 9"], answer: "x = 3", topic: "Algebra" },
+    { text: "Which of the following is a rational number?", options: ["√2","π","5/8","√3"], answer: "5/8", topic: "Number Systems" },
+    { text: "Which law of motion explains 'F = ma'?", options: ["Newton's I law","Newton's II law","Newton's III law","Law of gravitation"], answer: "Newton's II law", topic: "Physics – Laws of Motion" },
+    { text: "The process of conversion of water into vapour is called:", options: ["Condensation","Evaporation","Sublimation","Solidification"], answer: "Evaporation", topic: "Physics – Heat" },
+    { text: "Which of the following is NOT a chemical change?", options: ["Burning of candle","Rusting of iron","Melting of ice","Cooking of food"], answer: "Melting of ice", topic: "Chemistry – Changes" },
+    { text: "The SI unit of electric current is:", options: ["Volt","Ohm","Ampere","Watt"], answer: "Ampere", topic: "Physics – Electricity" },
+    { text: "Which organ is responsible for pumping blood in the human body?", options: ["Lungs","Brain","Heart","Kidneys"], answer: "Heart", topic: "Biology – Human Body" },
+    { text: "Perimeter of a rectangle of length 8 cm and breadth 4 cm is:", options: ["12 cm","16 cm","24 cm","32 cm"], answer: "24 cm", topic: "Mensuration" },
+    { text: "Which planet is known as the Red Planet?", options: ["Venus","Mercury","Mars","Jupiter"], answer: "Mars", topic: "Astronomy" },
+    { text: "The sum of angles in a triangle is:", options: ["90°","120°","180°","360°"], answer: "180°", topic: "Geometry" }
+  ];
 
-  // -----------------------------
-  // Data: resource links per topic & level
-  // -----------------------------
+  // Inter: focus on MPC‑style maths & physics
+  const qInterMPC = [
+    { text: "Derivative of sin(x) with respect to x is:", options: ["cos(x)","-cos(x)","sin(x)","sec^2(x)"], answer: "cos(x)", topic: "Calculus – Derivatives" },
+    { text: "If A and B are independent events, then P(A∩B) equals:", options: ["P(A)+P(B)","P(A)-P(B)","P(A)P(B)","P(A)/P(B)"], answer: "P(A)P(B)", topic: "Probability" },
+    { text: "The displacement–time graph of uniform motion is a:", options: ["Curve","Horizontal line","Straight line","Circle"], answer: "Straight line", topic: "Kinematics" },
+    { text: "Unit of force is:", options: ["Joule","Newton","Pascal","Watt"], answer: "Newton", topic: "Mechanics" },
+    { text: "In complex numbers, i² equals:", options: ["1","-1","i","0"], answer: "-1", topic: "Complex Numbers" },
+    { text: "The binomial expansion of (1 + x)^n is valid for:", options: ["|x| > 1","|x| < 1","x = 1","n < 0"], answer: "|x| < 1", topic: "Binomial Theorem" },
+    { text: "In SHM, acceleration is proportional to:", options: ["Displacement","Velocity","Time","Mass"], answer: "Displacement", topic: "SHM" },
+    { text: "Slope of a straight line is:", options: ["Δy + Δx","Δx/Δy","Δy/Δx","x + y"], answer: "Δy/Δx", topic: "Coordinate Geometry" },
+    { text: "The area under velocity–time graph gives:", options: ["Speed","Acceleration","Displacement","Power"], answer: "Displacement", topic: "Kinematics" },
+    { text: "Which is a strong electrolyte?", options: ["CH3COOH","NH4OH","NaCl (aq)","C2H5OH"], answer: "NaCl (aq)", topic: "Chemistry – Electrolytes" }
+  ];
+
+  // Inter non‑MPC students still get general math/physics + basic domain
+  const qInterOther = [
+    { text: "Mean of data 2,4,6,8 is:", options: ["4","5","6","8"], answer: "5", topic: "Statistics" },
+    { text: "Which graph is used to show categorical data?", options: ["Histogram","Pie chart","Frequency polygon","Ogive"], answer: "Pie chart", topic: "Data Representation" },
+    { text: "Which law describes relationship between pressure and volume at constant temperature?", options: ["Boyle's law","Charles's law","Avogadro's law","Ohm's law"], answer: "Boyle's law", topic: "Gas Laws" },
+    { text: "In economics, demand curve generally:", options: ["Slopes upward","Is horizontal","Slopes downward","Is vertical"], answer: "Slopes downward", topic: "Economics Basics" },
+    { text: "Which is a non‑renewable energy resource?", options: ["Solar","Wind","Coal","Hydro"], answer: "Coal", topic: "Environment" },
+    { text: "Standard deviation measures:", options: ["Central value","Spread of data","Median","Mode"], answer: "Spread of data", topic: "Statistics" },
+    { text: "Example of direct tax is:", options: ["GST","Income tax","Excise duty","Customs duty"], answer: "Income tax", topic: "Civics/Economics" },
+    { text: "DNA stands for:", options: ["Deoxyribonucleic acid","Dioxyribonitric acid","Deoxyribose nitrogen acid","None"], answer: "Deoxyribonucleic acid", topic: "Biology" },
+    { text: "Distance travelled per unit time is:", options: ["Speed","Velocity","Acceleration","Momentum"], answer: "Speed", topic: "Physics Basics" },
+    { text: "In a right triangle, sin(θ) equals:", options: ["Opp/Hyp","Adj/Hyp","Opp/Adj","Adj/Opp"], answer: "Opp/Hyp", topic: "Trigonometry" }
+  ];
+
+  // B.Tech CSE / CSE (DS) / IT – core CS topics
+  const qBtechCSE = [
+    { text: "Time complexity of binary search on sorted array is:", options: ["O(n)","O(log n)","O(n log n)","O(1)"], answer: "O(log n)", topic: "DSA – Searching" },
+    { text: "Which data structure uses FIFO?", options: ["Stack","Queue","Tree","Graph"], answer: "Queue", topic: "DSA – Basics" },
+    { text: "Which normal form removes partial dependency on candidate key?", options: ["1NF","2NF","3NF","BCNF"], answer: "2NF", topic: "DBMS – Normalization" },
+    { text: "Primary key in a table:", options: ["Allows NULL","Allows duplicates","Is unique and not NULL","Is always numeric"], answer: "Is unique and not NULL", topic: "DBMS – Keys" },
+    { text: "In supervised learning, model is trained using:", options: ["Unlabeled data","Random data","Labeled data","No data"], answer: "Labeled data", topic: "ML – Basics" },
+    { text: "Which is NOT a supervised learning task?", options: ["Classification","Regression","Clustering","Time series forecasting"], answer: "Clustering", topic: "ML – Types" },
+    { text: "Which algorithm is used for shortest path in weighted graph (no negative edges)?", options: ["DFS","BFS","Dijkstra","Kruskal"], answer: "Dijkstra", topic: "Algorithms – Graph" },
+    { text: "Which of these is a loss function for classification?", options: ["MSE","Cross‑entropy","Huber","L1 only"], answer: "Cross‑entropy", topic: "ML – Loss" },
+    { text: "Which layer ensures end‑to‑end reliable delivery in OSI model?", options: ["Physical","Network","Transport","Session"], answer: "Transport", topic: "Computer Networks" },
+    { text: "Which protocol is used for web communication?", options: ["FTP","SMTP","HTTP","SNMP"], answer: "HTTP", topic: "Computer Networks" }
+  ];
+
+  // B.Tech non‑CSE – generic engineering topics
+  const qBtechOther = [
+    { text: "Which of the following is a 1‑D element in engineering graphics?", options: ["Plane","Point","Line","Solid"], answer: "Line", topic: "Engg Drawing" },
+    { text: "Ohm's law relates:", options: ["Power, time, work","Voltage, current, resistance","Force, mass, acceleration","Heat, mass, temp"], answer: "Voltage, current, resistance", topic: "Basic Electrical" },
+    { text: "Which material is most commonly used in RC structures?", options: ["Steel only","Brick","Concrete + steel","Timber"], answer: "Concrete + steel", topic: "Civil – Basics" },
+    { text: "In thermodynamics, which is state function?", options: ["Heat","Work","Internal energy","Path"], answer: "Internal energy", topic: "Thermodynamics" },
+    { text: "For stability of feedback system, we usually want:", options: ["Positive feedback","No feedback","Negative feedback","Random feedback"], answer: "Negative feedback", topic: "Control Systems" },
+    { text: "Which is a semiconductor material?", options: ["Copper","Silicon","Glass","Wood"], answer: "Silicon", topic: "Electronics" },
+    { text: "Moment is equal to:", options: ["Force × time","Force / distance","Force × distance","Force × area"], answer: "Force × distance", topic: "Engineering Mechanics" },
+    { text: "Which welding is widely used for thick plates?", options: ["Gas welding","TIG","MIG","Arc welding"], answer: "Arc welding", topic: "Manufacturing" },
+    { text: "Fourier series represents:", options: ["Constant signals only","Periodic signals","Random signals only","Impulse only"], answer: "Periodic signals", topic: "Signals & Systems" },
+    { text: "Laplace transform is used mainly for:", options: ["DC analysis","Transient analysis","Static analysis","Thermal analysis"], answer: "Transient analysis", topic: "Maths – Transforms" }
+  ];
+
+  // Combine / duplicate to get 20 questions per test
+  function buildQuestionSet(level, branch) {
+    let base = [];
+    if (level === "10th") {
+      base = q10th;
+    } else if (level === "Inter") {
+      base = branch === "MPC" ? qInterMPC : qInterOther;
+    } else if (level === "BTech") {
+      if (branch === "CSE" || branch === "CSE (DS)" || branch === "IT") {
+        base = qBtechCSE;
+      } else {
+        base = qBtechOther;
+      }
+    }
+    // base has 10 questions. To get 20, repeat with slight shuffle.
+    const doubled = [...base, ...base];
+    // simple shuffle
+    for (let i = doubled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [doubled[i], doubled[j]] = [doubled[j], doubled[i]];
+    }
+    return doubled.slice(0, 20);
+  }
+
+  // Resources mapping per level/topic/domain. [web:1][web:12][web:15][web:17]
   const resources = {
     "10th": {
-      "Basic Algebra": [
-        { name: "Algebra basics – Khan Academy", url: "https://www.khanacademy.org/math/algebra" },
-        { name: "NCERT 10th Maths – Algebra", url: "https://ncert.nic.in/textbook.php" }
-      ],
-      "Life Processes": [
-        { name: "Life processes – BYJU'S article", url: "https://byjus.com/biology/life-processes/" }
-      ],
-      "Physical & Chemical Changes": [
-        { name: "Physical and chemical changes – tutorial", url: "https://www.toppr.com/guides/chemistry/physical-and-chemical-changes" }
+      "Algebra": [
+        { name: "Algebra basics – Khan Academy", url: "https://www.khanacademy.org/math/algebra" }
       ],
       "Number Systems": [
-        { name: "Number system basics – Khan Academy", url: "https://www.khanacademy.org/math/arithmetic" }
+        { name: "Number systems – Khan Academy", url: "https://www.khanacademy.org/math/arithmetic" }
       ],
-      "Solar System": [
+      "Physics – Laws of Motion": [
+        { name: "Laws of motion – NCERT explainers", url: "https://ncert.nic.in/textbook.php" }
+      ],
+      "Physics – Heat": [
+        { name: "Heat & temperature – tutorial", url: "https://www.toppr.com/guides/physics/heat/heat-and-temperature/" }
+      ],
+      "Chemistry – Changes": [
+        { name: "Physical & chemical changes", url: "https://www.learncbse.in/physical-chemical-changes/" }
+      ],
+      "Physics – Electricity": [
+        { name: "Electricity class 10 – Khan Academy", url: "https://www.khanacademy.org/science/in-in-class10th-physics-india/in-in-electricity" }
+      ],
+      "Biology – Human Body": [
+        { name: "Human circulatory system – BYJU'S", url: "https://byjus.com/biology/circulatory-system/" }
+      ],
+      "Mensuration": [
+        { name: "Mensuration formulas & examples", url: "https://www.cuemath.com/geometry/mensuration/" }
+      ],
+      "Astronomy": [
         { name: "Solar system overview – NASA", url: "https://solarsystem.nasa.gov/solar-system/our-solar-system/overview/" }
+      ],
+      "Geometry": [
+        { name: "Intro to geometry – Khan Academy", url: "https://www.khanacademy.org/math/geometry" }
       ]
     },
     "Inter": {
-      "Differential Calculus": [
+      "Calculus – Derivatives": [
         { name: "Derivatives – Khan Academy", url: "https://www.khanacademy.org/math/calculus-1" }
       ],
-      "Kinematics": [
-        { name: "Kinematics – Physics Classroom", url: "https://www.physicsclassroom.com/class/1DKin" }
+      "Probability": [
+        { name: "Probability class 11/12 notes", url: "https://www.cuemath.com/data/probability/" }
       ],
-      "Physical Chemistry": [
-        { name: "Electrolytes and nonelectrolytes", url: "https://chem.libretexts.org" }
+      "Kinematics": [
+        { name: "1D kinematics – Physics Classroom", url: "https://www.physicsclassroom.com/class/1DKin" }
+      ],
+      "Mechanics": [
+        { name: "Mechanics for JEE/Inter", url: "https://www.khanacademy.org/science/physics" }
+      ],
+      "Complex Numbers": [
+        { name: "Complex numbers – Brilliant", url: "https://brilliant.org/wiki/complex-numbers/" }
       ],
       "Binomial Theorem": [
         { name: "Binomial theorem – Brilliant", url: "https://brilliant.org/wiki/binomial-theorem/" }
       ],
-      "Vector Algebra": [
-        { name: "Vector algebra basics", url: "https://www.khanacademy.org/math/linear-algebra/vectors-and-spaces" }
+      "SHM": [
+        { name: "Simple harmonic motion – Khan Academy", url: "https://www.khanacademy.org/science/physics" }
+      ],
+      "Coordinate Geometry": [
+        { name: "Coordinate geometry – notes", url: "https://www.mathsisfun.com/algebra/coordinate-geometry.html" }
+      ],
+      "Chemistry – Electrolytes": [
+        { name: "Electrolytes vs nonelectrolytes", url: "https://chem.libretexts.org" }
+      ],
+      "Statistics": [
+        { name: "Statistics basics – Khan Academy", url: "https://www.khanacademy.org/math/statistics-probability" }
+      ],
+      "Data Representation": [
+        { name: "Graphs & charts", url: "https://www.bbc.co.uk/bitesize/topics/zj8tyrd" }
+      ],
+      "Gas Laws": [
+        { name: "Gas laws tutorial", url: "https://chem.libretexts.org/Courses/Introductory_Chemistry/Book%3A_Introductory_Chemistry_(CK-12)/11%3A_Gases/11.05%3A_Combined_Gas_Law" }
+      ],
+      "Economics Basics": [
+        { name: "Demand curve basics", url: "https://www.investopedia.com/terms/d/demand-curve.asp" }
+      ],
+      "Environment": [
+        { name: "Renewable and nonrenewable resources", url: "https://www.nationalgeographic.org/topics/resource-library-energy/" }
+      ],
+      "Civics/Economics": [
+        { name: "Direct and indirect taxes", url: "https://www.investopedia.com/terms/d/directtax.asp" }
+      ],
+      "Biology": [
+        { name: "DNA – structure & function", url: "https://www.nature.com/scitable/topicpage/dna-structure-and-function-553/" }
+      ],
+      "Physics Basics": [
+        { name: "Speed, velocity, acceleration", url: "https://www.physicsclassroom.com/class/1DKin/Lesson-1/Speed-and-Velocity" }
+      ],
+      "Trigonometry": [
+        { name: "Right triangle trigonometry", url: "https://www.khanacademy.org/math/trigonometry" }
       ]
     },
     "BTech": {
-      "Data Structures & Algorithms": [
-        { name: "DSA course – GeeksforGeeks", url: "https://www.geeksforgeeks.org/data-structures/" }
+      "DSA – Searching": [
+        { name: "Binary search – GeeksforGeeks", url: "https://www.geeksforgeeks.org/binary-search/" }
       ],
-      "DBMS": [
-        { name: "DBMS notes – Tutorialspoint", url: "https://www.tutorialspoint.com/dbms/index.htm" }
+      "DSA – Basics": [
+        { name: "Stack vs queue – tutorial", url: "https://www.geeksforgeeks.org/stack-vs-queue-data-structure/" }
       ],
-      "Machine Learning Basics": [
-        { name: "ML crash course – Google", url: "https://developers.google.com/machine-learning/crash-course" }
+      "DBMS – Normalization": [
+        { name: "Normalization – Tutorialspoint", url: "https://www.tutorialspoint.com/dbms/database_normalization.htm" }
       ],
-      "Hashing": [
-        { name: "Hashing – GeeksforGeeks article", url: "https://www.geeksforgeeks.org/hashing-data-structure/" }
+      "DBMS – Keys": [
+        { name: "Keys in DBMS", url: "https://www.geeksforgeeks.org/types-of-keys-in-dbms/" }
+      ],
+      "ML – Basics": [
+        { name: "Intro to ML – Google crash course", url: "https://developers.google.com/machine-learning/crash-course" }
+      ],
+      "ML – Types": [
+        { name: "Supervised vs unsupervised learning", url: "https://scikit-learn.org/stable/tutorial/basic/tutorial.html" }
+      ],
+      "Algorithms – Graph": [
+        { name: "Dijkstra’s algorithm", url: "https://www.geeksforgeeks.org/dijkstras-shortest-path-algorithm-greedy-algo-7/" }
+      ],
+      "ML – Loss": [
+        { name: "Cross‑entropy loss explained", url: "https://ml-cheatsheet.readthedocs.io/en/latest/loss_functions.html" }
       ],
       "Computer Networks": [
-        { name: "Computer networks – NPTEL", url: "https://nptel.ac.in/courses/106/105/106105183/" }
+        { name: "Basics of computer networks – NPTEL", url: "https://nptel.ac.in/courses/106/105/106105183/" }
+      ],
+      "Engg Drawing": [
+        { name: "Engineering drawing basics", url: "https://nptel.ac.in/courses/105/101/105101208/" }
+      ],
+      "Basic Electrical": [
+        { name: "Ohm’s law – tutorial", url: "https://www.electronics-tutorials.ws/dccircuits/dcp_2.html" }
+      ],
+      "Civil – Basics": [
+        { name: "Introduction to RCC", url: "https://nptel.ac.in/courses/105/105/105105104/" }
+      ],
+      "Thermodynamics": [
+        { name: "State functions vs path functions", url: "https://chem.libretexts.org" }
+      ],
+      "Control Systems": [
+        { name: "Negative feedback – control systems", url: "https://nptel.ac.in/courses/108/102/108102043/" }
+      ],
+      "Electronics": [
+        { name: "Semiconductor basics", url: "https://www.electronics-tutorials.ws/diode/diode_1.html" }
+      ],
+      "Engineering Mechanics": [
+        { name: "Moment of a force", url: "https://www.engineeringenotes.com/mechanics/moment-of-a-force/moment-of-a-force-with-examples/21194" }
+      ],
+      "Manufacturing": [
+        { name: "Welding processes overview", url: "https://www.twi-global.com/technical-knowledge/job-knowledge/welding-processes-an-overview-114" }
+      ],
+      "Signals & Systems": [
+        { name: "Fourier series basics", url: "https://see.stanford.edu/materials/lsoftaee261/book-fall-07.pdf" }
+      ],
+      "Maths – Transforms": [
+        { name: "Laplace transform intro", url: "https://www.khanacademy.org/math/differential-equations/laplace-transform" }
       ]
     }
   };
 
-  // -----------------------------
   // State
-  // -----------------------------
   let currentLevel = null;
   let currentBranch = null;
   let currentName = null;
   let questions = [];
   let currentIndex = 0;
   let selectedAnswers = [];
+  const totalQuestions = 20;
+  const totalTimeSeconds = 15 * 60;
+  let timeRemaining = totalTimeSeconds;
   let timerId = null;
-  const testDurationSeconds = 5 * 60; // 5 minutes
-  let timeRemaining = testDurationSeconds;
 
-  // -----------------------------
-  // DOM Elements
-  // -----------------------------
+  // DOM
   const studyLevelSelect = document.getElementById("studyLevel");
   const branchRow = document.getElementById("branchRow");
   const branchSelect = document.getElementById("branch");
   const setupForm = document.getElementById("setupForm");
 
   const quizSection = document.getElementById("quizSection");
+  const studentInfo = document.getElementById("studentInfo");
+  const timerDisplay = document.getElementById("timer");
   const questionText = document.getElementById("questionText");
   const optionsContainer = document.getElementById("optionsContainer");
   const progressText = document.getElementById("progressText");
-  const studentInfo = document.getElementById("studentInfo");
-  const timerDisplay = document.getElementById("timer");
+  const nextBtn = document.getElementById("nextBtn");
+  const finishBtn = document.getElementById("finishBtn");
 
   const resultSection = document.getElementById("resultSection");
+  const beforeResult = document.getElementById("beforeResult");
   const resultSummary = document.getElementById("resultSummary");
   const topicOverview = document.getElementById("topicOverview");
   const resourcesContainer = document.getElementById("resourcesContainer");
-
-  const nextBtn = document.getElementById("nextBtn");
-  const finishBtn = document.getElementById("finishBtn");
   const restartBtn = document.getElementById("restartBtn");
 
-  // -----------------------------
-  // Helper: format time
-  // -----------------------------
-  function formatTime(seconds) {
-    const m = String(Math.floor(seconds / 60)).padStart(2, "0");
-    const s = String(seconds % 60).padStart(2, "0");
-    return `${m}:${s}`;
+  // Helpers
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2,"0");
+    const s = String(sec % 60).padStart(2,"0");
+    return m + ":" + s;
   }
 
-  // -----------------------------
-  // Handle level change: show branch for Inter & BTech
-  // -----------------------------
+  // Show branch options when needed
   studyLevelSelect.addEventListener("change", () => {
     const level = studyLevelSelect.value;
     if (level === "Inter" || level === "BTech") {
       branchRow.style.display = "flex";
-      branchSelect.innerHTML = '<option value="">Select branch/group</option>';
+      branchSelect.innerHTML = '<option value="">Select branch / group</option>';
       branchOptions[level].forEach(b => {
         const opt = document.createElement("option");
         opt.value = b;
@@ -594,55 +752,50 @@
       });
     } else {
       branchRow.style.display = "none";
-      branchSelect.innerHTML = '<option value="">Select branch/group</option>';
+      branchSelect.innerHTML = '<option value="">Select branch / group</option>';
     }
   });
 
-  // -----------------------------
-  // Initialize quiz from setup form
-  // -----------------------------
+  // Setup form submit
   setupForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = document.getElementById("studentName").value.trim();
-    const level = studyLevelSelect.value;
+    const nameVal = document.getElementById("studentName").value.trim();
+    const levelVal = studyLevelSelect.value;
     const branchVal = branchSelect.value;
 
-    if (!name || !level) {
-      alert("Please enter your name and select level.");
+    if (!nameVal || !levelVal) {
+      alert("Please enter name and select study level.");
       return;
     }
-    if ((level === "Inter" || level === "BTech") && !branchVal) {
+    if ((levelVal === "Inter" || levelVal === "BTech") && !branchVal) {
       alert("Please select your branch / group.");
       return;
     }
 
-    currentName = name;
-    currentLevel = level;
+    currentName = nameVal;
+    currentLevel = levelVal;
     currentBranch = branchVal || "NA";
-    questions = [...questionBank[level]]; // shallow copy
+
+    questions = buildQuestionSet(currentLevel, currentBranch);
     currentIndex = 0;
     selectedAnswers = new Array(questions.length).fill(null);
-    timeRemaining = testDurationSeconds;
 
-    document.getElementById("setupSection").classList.add("hidden");
     quizSection.classList.remove("hidden");
+    beforeResult.classList.remove("hidden");
     resultSection.classList.add("hidden");
 
-    studentInfo.textContent = `${currentName} • ${currentLevel}` +
-      (currentLevel === "Inter" || currentLevel === "BTech" ? ` – ${currentBranch}` : "");
+    studentInfo.textContent = currentName + " • " + currentLevel +
+      ((currentLevel === "Inter" || currentLevel === "BTech") ? (" – " + currentBranch) : "");
 
-    renderQuestion();
+    timeRemaining = totalTimeSeconds;
     startTimer();
+    renderQuestion();
   });
 
-  // -----------------------------
-  // Render current question
-  // -----------------------------
   function renderQuestion() {
     const q = questions[currentIndex];
-    questionText.textContent = `Q${currentIndex + 1}. ${q.text}`;
+    questionText.textContent = "Q" + (currentIndex + 1) + ". " + q.text;
     optionsContainer.innerHTML = "";
-
     q.options.forEach(option => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -658,126 +811,115 @@
       });
       optionsContainer.appendChild(btn);
     });
-
-    progressText.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
-    nextBtn.disabled = currentIndex === questions.length - 1;
+    progressText.textContent = "Question " + (currentIndex + 1) + " of " + totalQuestions;
+    nextBtn.disabled = currentIndex === totalQuestions - 1;
   }
 
-  // -----------------------------
-  // Timer logic
-  // -----------------------------
   function startTimer() {
-    timerDisplay.textContent = `Time left: ${formatTime(timeRemaining)}`;
+    clearTimer();
+    timerDisplay.textContent = "Time left: " + formatTime(timeRemaining);
     timerId = setInterval(() => {
       timeRemaining--;
-      timerDisplay.textContent = `Time left: ${formatTime(timeRemaining)}`;
+      timerDisplay.textContent = "Time left: " + formatTime(timeRemaining);
       if (timeRemaining <= 0) {
-        clearInterval(timerId);
-        alert("Time is over. Your test will be submitted.");
+        clearTimer();
+        alert("Time is over! Your test will be submitted automatically.");
         finishTest();
       }
     }, 1000);
   }
 
-  function stopTimer() {
+  function clearTimer() {
     if (timerId) {
       clearInterval(timerId);
       timerId = null;
     }
   }
 
-  // -----------------------------
-  // Navigation buttons
-  // -----------------------------
   nextBtn.addEventListener("click", () => {
-    if (currentIndex < questions.length - 1) {
+    if (currentIndex < totalQuestions - 1) {
       currentIndex++;
       renderQuestion();
     }
   });
 
   finishBtn.addEventListener("click", () => {
-    if (confirm("Are you sure you want to submit the test?")) {
+    if (confirm("Submit your test now?")) {
       finishTest();
     }
   });
 
   restartBtn.addEventListener("click", () => {
-    // reset and go back to setup
-    stopTimer();
-    document.getElementById("setupSection").classList.remove("hidden");
+    clearTimer();
+    // Reset view
     quizSection.classList.add("hidden");
     resultSection.classList.add("hidden");
+    beforeResult.classList.remove("hidden");
+    // Clear selections but keep name & level so user can quickly start again
   });
 
-  // -----------------------------
-  // Finish test: compute topic mastery and show resources
-  // -----------------------------
   function finishTest() {
-    stopTimer();
-    quizSection.classList.add("hidden");
-    resultSection.classList.remove("hidden");
-
+    clearTimer();
+    // compute scores
     let correctCount = 0;
-    const topicStats = {}; // { topic: { correct, total } }
-
+    const topicStats = {};  // {topic: {correct, total}}
     questions.forEach((q, idx) => {
-      const topic = q.topic;
-      if (!topicStats[topic]) {
-        topicStats[topic] = { correct: 0, total: 0 };
+      if (!topicStats[q.topic]) {
+        topicStats[q.topic] = { correct: 0, total: 0 };
       }
-      topicStats[topic].total += 1;
+      topicStats[q.topic].total += 1;
       if (selectedAnswers[idx] === q.answer) {
-        correctCount += 1;
-        topicStats[topic].correct += 1;
+        correctCount++;
+        topicStats[q.topic].correct += 1;
       }
     });
 
-    const percent = Math.round((correctCount / questions.length) * 100);
-    resultSummary.textContent =
-      `${currentName}, your overall score is ${correctCount}/${questions.length} (${percent}%).` +
-      " Topics with low mastery are highlighted, and resources are provided below.";
+    const percent = Math.round((correctCount / totalQuestions) * 100);
+    resultSummary.textContent = currentName +
+      ", your overall score is " + correctCount + "/" + totalQuestions +
+      " (" + percent + "%). Topics with lower mastery are highlighted in orange.";
 
-    // Topic overview chips
     topicOverview.innerHTML = "";
     const topics = Object.keys(topicStats);
     topics.forEach(topic => {
-      const { correct, total } = topicStats[topic];
-      const mastery = Math.round((correct / total) * 100);
-      const chip = document.createElement("span");
-      chip.className = "topic-chip" + (mastery < 70 ? " weak" : "");
-      chip.textContent = `${topic}: ${mastery}%`;
-      topicOverview.appendChild(chip);
+      const stat = topicStats[topic];
+      const mastery = Math.round((stat.correct / stat.total) * 100);
+      const span = document.createElement("span");
+      span.className = "topic-chip" + (mastery < 70 ? " weak" : "");
+      span.textContent = topic + ": " + mastery + "%";
+      topicOverview.appendChild(span);
     });
 
     // Weak topics (mastery < 70%)
-    const weakTopics = topics.filter(topic => {
-      const { correct, total } = topicStats[topic];
-      return (correct / total) * 100 < 70;
+    resourcesContainer.innerHTML = "";
+    const weakTopics = topics.filter(t => {
+      const stat = topicStats[t];
+      return (stat.correct / stat.total) * 100 < 70;
     });
 
-    resourcesContainer.innerHTML = "";
     if (weakTopics.length === 0) {
-      resourcesContainer.innerHTML =
-        "<p>You are strong in all sampled topics. You can move to advanced material for your branch.</p>";
+      const li = document.createElement("li");
+      li.textContent = "Great job! You are strong in the sampled topics. Explore advanced resources for your branch and stream.";
+      resourcesContainer.appendChild(li);
     } else {
-      const ul = document.createElement("ul");
       weakTopics.forEach(topic => {
         const li = document.createElement("li");
-        li.innerHTML = `<b>${topic}</b>: `;
-        const levelResources = resources[currentLevel][topic] || [];
-        if (levelResources.length === 0) {
-          li.innerHTML += "Explore standard textbooks and online notes for this topic.";
+        li.innerHTML = "<b>" + topic + "</b>: ";
+        const list = resources[currentLevel][topic] || [];
+        if (list.length === 0) {
+          li.innerHTML += "Review your standard textbooks and class notes for this topic.";
         } else {
-          const links = levelResources
-            .map(r => `<a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name}</a>`)
-            .join(" | ");
-          li.innerHTML += links;
+          li.innerHTML += list.map(r =>
+            '<a href="' + r.url + '" target="_blank" rel="noopener noreferrer">' +
+            r.name + "</a>"
+          ).join(" | ");
         }
-        ul.appendChild(li);
+        resourcesContainer.appendChild(li);
       });
-      resourcesContainer.appendChild(ul);
     }
+
+    resultSection.classList.remove("hidden");
+    beforeResult.classList.add("hidden");
   }
 </script>
 </body>
